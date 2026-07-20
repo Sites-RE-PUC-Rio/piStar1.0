@@ -1,56 +1,105 @@
-# piStar - online iStar modelling
+# piStar 1.0
 
- This is an open-source goal modelling tool. Its key distinguishing characteristics are:
-  - it runs entirely on the browser, thus no installation needed
-  - high visual fidelity (we want your diagrams to be pretty, even when printed)
-  - supports the iStar 1.0 notation from the i* Quick Guide
+This repository contains a local adaptation of the piStar modelling tool so it can be used with the iStar 1.0 notation from the i* Quick Guide.
 
-Currently, this tool is deployed at http://www.cin.ufpe.br/~jhcp/pistar/
+The original piStar project is an open-source browser-based iStar modelling tool. This copy was modified because the downloaded piStar code was oriented to iStar 2.0 concepts, while the target diagrams and course/reference material use iStar 1.0.
 
-Please check out our [requirements doc](docs/REQUIREMENTS.md), our [development instructions](docs/), and 
-our [contributors list](CONTRIBUTORS.md). You can also see 
-the [list of published work that has used this tool](RESEARCH.md).
+## What Changed
 
-For further information please contact jhcp at cin ufpe br
+The tool was adapted to support iStar 1.0 terminology and visual notation, including:
 
-## A hackable tool
-Feel like getting inside The Matrix? Open your browser's console (usualy ctrl+shift+c) and try one of these examples:
+- iStar 1.0 intentional elements: `Goal`, `Task`, `Resource`, `Softgoal`, and `Belief`.
+- iStar 1.0 actors: `Actor`, `Agent`, `Role`, and `Position`.
+- iStar 1.0 actor links: `IsPartOfLink`, `IsALink`, `PlaysLink`, `CoversLink`, `OccupiesLink`, and `InsLink`.
+- iStar 1.0 intentional links: `MeansEndLink`, `DecompositionLink`, `ContributionLink`, and `AwarenessLink`.
+- iStar 1.0 dependency types: goal, task, resource, and softgoal dependencies.
+- The `DecompositionLink` shape now uses the line-style decomposition notation shown in the iStar 1.0 guide, instead of the previous dotted/pointed dependency-style marker.
 
-- Add new actors to the model:
-```javascript
-istar.addActor('Gary');
-istar.addAgent('Quinn', {position: {x: 400, y:50}});
+The user interface labels, validation constraints, metamodel definitions, save/load metadata, and visual shapes were updated to match this iStar 1.0 adaptation.
+
+## How To Run Locally
+
+No installation is required. The tool runs directly in the browser.
+
+Open this file:
+
+```text
+tool/index.html
 ```
 
-- Get the label of each element of the model:
-```javascript
-_.map(istar.getElements(), function(node) { return node.prop('name'); });
+On this machine, the full path is:
+
+```text
+/Users/nitanilla/Documents/GitHub/piStar1.0/tool/index.html
 ```
 
-- Find out if the selected element is a goal (for this you first need to click on an element of the goal model):
-```javascript
-ui.getSelectedCells()[0].isGoal();
+If the browser blocks local file loading in your environment, run a small local web server from the project folder and open the shown local URL.
+
+Example:
+
+```bash
+cd /Users/nitanilla/Documents/GitHub/piStar1.0
+python3 -m http.server 8000
 ```
 
-- Highlight every neighbor of the selected element (for this you first need to click on an element of the goal model):
-```javascript
-_.forEach(istar.graph.getNeighbors(ui.getSelectedCells()[0]), function(node) { istar.paper.findViewByModel(node).highlight(); });
+Then open:
+
+```text
+http://localhost:8000/tool/
 ```
 
-## Licensing
-This is open-source, you can fork and use it as you see fit. Pull requests are very welcome - we will add 
-you to our [contributors list](CONTRIBUTORS.md)!
+## Example Model
 
-Of course, the world is a better place when we work together to make it better. So, if you want to extend the tool 
-with some functionality that you think will be useful to others, please get in touch so that we can make it available
-for everybody.
+This repository includes a loadable example model based on the package-organizer diagram:
 
-## Referencing
-If you need to mention the piStar tool, please reference this publication: Pimentel, João and Castro, Jaelson. 
-piStar Tool – A Pluggable Online Tool for Goal Modeling. 2018 IEEE 26th International Requirements Engineering 
-Conference, pp. 498-499.
+```text
+istar10-package-organizer.txt
+```
 
-## Thanks!
- - Thank you very much, developers around the world whom created the awesome libraries we use. This project 
- - would be much much harder without them. Especially [JointJS](https://www.jointjs.com/) :heart:
- - Thank you, iStar language community. For the language itself, and for your early support.
+To load it:
+
+1. Open `tool/index.html`.
+2. Click `Load model`.
+3. Select `istar10-package-organizer.txt`.
+
+## Main Files Modified
+
+The iStar 1.0 adaptation is mainly implemented in:
+
+- `tool/language/metamodel.js`
+- `tool/language/constraints.js`
+- `tool/language/shapes.js`
+- `tool/language/ui.metamodel.js`
+- `tool/app/istarcore/fileManager.js`
+- `tool/app/ui/istarmodels.js`
+- `tool/app/ui/ui.js`
+- `tool/app/ui/controllers/addButton.js`
+- `tool/app/ui/models/addButton.js`
+- `tool/index.html`
+
+## Uploading Changes To GitHub
+
+From the project folder:
+
+```bash
+cd /Users/nitanilla/Documents/GitHub/piStar1.0
+git add .
+git commit -m "Adapt piStar to iStar 1.0"
+git push
+```
+
+The same can be done with GitHub Desktop by opening this repository, reviewing the changed files, committing to the current branch, and pushing to origin.
+
+## Original Project
+
+The original piStar tool is open source and was described as:
+
+> piStar Tool - A Pluggable Online Tool for Goal Modeling.
+
+Reference:
+
+Pimentel, Joao and Castro, Jaelson. piStar Tool - A Pluggable Online Tool for Goal Modeling. 2018 IEEE 26th International Requirements Engineering Conference, pp. 498-499.
+
+## License
+
+This project keeps the licensing terms of the original piStar repository. See `LICENSE` for details.
