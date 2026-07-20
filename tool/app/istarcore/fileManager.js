@@ -102,8 +102,8 @@ istar.fileManager = function() {
                 'dependencies': [],
                 'links': [],
                 'display': {},
-                'tool': 'pistar.2.1.0',
-                'istar': '2.0',
+                'tool': 'pistar.istar1.0',
+                'istar': '1.0',
                 'saveDate': date,
                 'diagram': diagram
             };

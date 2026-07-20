@@ -11,13 +11,139 @@ istar.models = istar.models || {};  //prevents overriding the variable, while al
 istar.models.processModelParameter = function () {
     "use strict";
 
-    var modelId = this.getAllUrlParams().m || 'pistarWelcome';
+    var modelId = this.getAllUrlParams().m || 'pistarWelcomeIstar10';
     if (! istar.models[modelId]) {
         alert('Sorry, we do not have this model: ' + modelId);
-        modelId = 'pistarWelcome';
+        modelId = 'pistarWelcomeIstar10';
     }
 
     return istar.models[modelId];
+};
+
+istar.models.pistarWelcomeIstar10 = {
+    "actors": [
+        {
+            "id": "istar10-analyst",
+            "text": "Analyst",
+            "type": "istar.Agent",
+            "x": 120,
+            "y": 80,
+            "nodes": [
+                {
+                    "id": "istar10-create-model",
+                    "text": "Create i* 1.0 model",
+                    "type": "istar.Goal",
+                    "x": 175,
+                    "y": 95
+                },
+                {
+                    "id": "istar10-use-tool",
+                    "text": "Use piStar",
+                    "type": "istar.Task",
+                    "x": 170,
+                    "y": 175
+                },
+                {
+                    "id": "istar10-model-quality",
+                    "text": "Readable notation",
+                    "type": "istar.Softgoal",
+                    "x": 310,
+                    "y": 140
+                },
+                {
+                    "id": "istar10-reference",
+                    "text": "i* Quick Guide",
+                    "type": "istar.Resource",
+                    "x": 165,
+                    "y": 260
+                },
+                {
+                    "id": "istar10-assumption",
+                    "text": "Using iStar 1.0",
+                    "type": "istar.Belief",
+                    "x": 310,
+                    "y": 230
+                }
+            ]
+        },
+        {
+            "id": "istar10-tool",
+            "text": "piStar i* 1.0 Tool",
+            "type": "istar.Position",
+            "x": 620,
+            "y": 90,
+            "nodes": [
+                {
+                    "id": "istar10-support",
+                    "text": "Support SD and SR models",
+                    "type": "istar.Goal",
+                    "x": 660,
+                    "y": 115
+                },
+                {
+                    "id": "istar10-edit",
+                    "text": "Edit model",
+                    "type": "istar.Task",
+                    "x": 660,
+                    "y": 195
+                }
+            ]
+        }
+    ],
+    "orphans": [],
+    "dependencies": [
+        {
+            "id": "istar10-dependum",
+            "text": "Model edited",
+            "type": "istar.Task",
+            "x": 500,
+            "y": 230,
+            "source": "istar10-analyst",
+            "target": "istar10-tool"
+        }
+    ],
+    "links": [
+        {
+            "id": "istar10-link-means",
+            "type": "istar.MeansEndLink",
+            "source": "istar10-use-tool",
+            "target": "istar10-create-model"
+        },
+        {
+            "id": "istar10-link-decomp",
+            "type": "istar.DecompositionLink",
+            "source": "istar10-reference",
+            "target": "istar10-use-tool"
+        },
+        {
+            "id": "istar10-link-contribution",
+            "type": "istar.ContributionLink",
+            "source": "istar10-use-tool",
+            "target": "istar10-model-quality",
+            "label": "help"
+        },
+        {
+            "id": "istar10-link-belief",
+            "type": "istar.ContributionLink",
+            "source": "istar10-assumption",
+            "target": "istar10-model-quality",
+            "label": "make"
+        },
+        {
+            "id": "istar10-link-occupies",
+            "type": "istar.OccupiesLink",
+            "source": "istar10-analyst",
+            "target": "istar10-tool"
+        }
+    ],
+    "display": {},
+    "tool": "pistar.istar1.0",
+    "istar": "1.0",
+    "diagram": {
+        "width": 1000,
+        "height": 650,
+        "name": "piStar i* 1.0"
+    }
 };
 
 istar.models.getAllUrlParams = function () {
@@ -554,6 +680,132 @@ istar.models.pistarWelcome = {
         "customProperties": {
             "Description": "Welcome to the piStar tool version 2.1.0, released on November, 2021! This model describes some of the recent improvements in the tool. Click on the purple elements for further info.\n\nFor help using this tool, please check the Help menu above"
         }
+    }
+};
+
+istar.models.pistarWelcome = {
+    "actors": [
+        {
+            "id": "istar10-analyst",
+            "text": "Analyst",
+            "type": "istar.Agent",
+            "x": 120,
+            "y": 80,
+            "nodes": [
+                {
+                    "id": "istar10-create-model",
+                    "text": "Create i* 1.0 model",
+                    "type": "istar.Goal",
+                    "x": 175,
+                    "y": 95
+                },
+                {
+                    "id": "istar10-use-tool",
+                    "text": "Use piStar",
+                    "type": "istar.Task",
+                    "x": 170,
+                    "y": 175
+                },
+                {
+                    "id": "istar10-model-quality",
+                    "text": "Readable notation",
+                    "type": "istar.Softgoal",
+                    "x": 310,
+                    "y": 140
+                },
+                {
+                    "id": "istar10-reference",
+                    "text": "i* Quick Guide",
+                    "type": "istar.Resource",
+                    "x": 165,
+                    "y": 260
+                },
+                {
+                    "id": "istar10-assumption",
+                    "text": "Using iStar 1.0",
+                    "type": "istar.Belief",
+                    "x": 310,
+                    "y": 230
+                }
+            ]
+        },
+        {
+            "id": "istar10-tool",
+            "text": "piStar i* 1.0 Tool",
+            "type": "istar.Position",
+            "x": 620,
+            "y": 90,
+            "nodes": [
+                {
+                    "id": "istar10-support",
+                    "text": "Support SD and SR models",
+                    "type": "istar.Goal",
+                    "x": 660,
+                    "y": 115
+                },
+                {
+                    "id": "istar10-edit",
+                    "text": "Edit model",
+                    "type": "istar.Task",
+                    "x": 660,
+                    "y": 195
+                }
+            ]
+        }
+    ],
+    "orphans": [],
+    "dependencies": [
+        {
+            "id": "istar10-dependum",
+            "text": "Model edited",
+            "type": "istar.Task",
+            "x": 500,
+            "y": 230,
+            "source": "istar10-analyst",
+            "target": "istar10-tool"
+        }
+    ],
+    "links": [
+        {
+            "id": "istar10-link-means",
+            "type": "istar.MeansEndLink",
+            "source": "istar10-use-tool",
+            "target": "istar10-create-model"
+        },
+        {
+            "id": "istar10-link-decomp",
+            "type": "istar.DecompositionLink",
+            "source": "istar10-reference",
+            "target": "istar10-use-tool"
+        },
+        {
+            "id": "istar10-link-contribution",
+            "type": "istar.ContributionLink",
+            "source": "istar10-use-tool",
+            "target": "istar10-model-quality",
+            "label": "help"
+        },
+        {
+            "id": "istar10-link-belief",
+            "type": "istar.ContributionLink",
+            "source": "istar10-assumption",
+            "target": "istar10-model-quality",
+            "label": "make"
+        },
+        {
+            "id": "istar10-link-occupies",
+            "type": "istar.OccupiesLink",
+            "source": "istar10-analyst",
+            "target": "istar10-tool"
+        }
+    ],
+    "display": {},
+    "tool": "pistar.istar1.0",
+    "istar": "1.0",
+    "diagram": {
+        "width": 1000,
+        "height": 650,
+        "name": "piStar i* 1.0"
     }
 };
 

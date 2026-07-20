@@ -1596,8 +1596,8 @@ ui.displayInvalidModelMessage = function (messages) {
     'use strict';
 
     if (messages) {
-        var text = '<div class="alert alert-danger">Hello there! Previous versions of the piStar tool allowed the creation of models that break ' +
-            'some rules of the <a href="https://sites.google.com/site/istarlanguage/" target="_blank">iStar 2.0 Language Guide</a>. Please address the issues listed below ' +
+        var text = '<div class="alert alert-danger">Hello there! This model breaks ' +
+            'some rules of the iStar 1.0 metamodel. Please address the issues listed below ' +
             'in order to ensure that your model will continue to open correctly in future versions of the tool.</div>';
         text += '<h4>Errors:</h4><ul>';
 

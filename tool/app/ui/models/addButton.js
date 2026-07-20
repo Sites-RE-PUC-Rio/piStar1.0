@@ -13,6 +13,7 @@ ui.components.AddButtonModel = Backbone.Model.extend({
         action: 'view',
         active: false,
         defaultButtonImage: '',
+        buttonImage: '',
         label: '',
         name: '',
         statusText: '',

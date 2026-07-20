@@ -20,7 +20,7 @@ ui.components.createAddButtons = function() {
             var label = elementType.buttonLabel || elementType.name;
             var tooltip = elementType.buttonTooltip || ('Add ' + elementType.name);
             var statusText = elementType.buttonStatusText || ('Adding <b>' + elementType.name + '</b>: click on an empty space in the diagram to add a new ' + elementType.name);
-            var image = elementType.name;
+            var image = elementType.buttonImage || elementType.name;
 
             new ui.components.AddButtonDropdownItemView({
                 attributes: {parent: '#add-actor-dropdown'},
@@ -47,7 +47,7 @@ ui.components.createAddButtons = function() {
             var label = linkType.buttonLabel || (linkType.name);
             var tooltip = linkType.buttonTooltip || ('Add a ' + linkType.name);
             var statusText = linkType.buttonStatusText || ('Adding a <b>' + linkType.name + '</b>');
-            var image = linkType.name;
+            var image = linkType.buttonImage || linkType.name;
 
             new ui.components.AddButtonDropdownItemView({
                 attributes: {parent: '#add-actor-link-dropdown'},
@@ -77,7 +77,7 @@ ui.components.createAddButtons = function() {
             var label = elementType.buttonLabel || (elementType.name + ' dependency');
             var tooltip = elementType.buttonTooltip || ('Add a ' + elementType.name + ' Dependency link (including its dependum)');
             var statusText = elementType.buttonStatusText || ('Adding <b>' + elementType.name + ' Dependency</b> link');
-            var image = elementType.name + 'DependencyLink';
+            var image = elementType.dependencyButtonImage || (elementType.name + 'DependencyLink');
 
             new ui.components.AddButtonDropdownItemView({
                 attributes: {parent: '#add-dependency-dropdown'},
@@ -110,6 +110,7 @@ ui.components.createAddButtons = function() {
             new ui.components.AddButtonView({
                 model: new ui.components.AddButtonModel({
                     action: ui.states.editor.ADDING.ADD_NODE,
+                    buttonImage: elementType.buttonImage || elementType.name,
                     defaultButtonImage: 'DefaultNode.svg',
                     label: label,
                     name: elementType.name,
@@ -129,7 +130,7 @@ ui.components.createAddButtons = function() {
                 //if specific ui elements are not defined, use default ones
                 var label = (linkType.buttonLabel && linkType.buttonLabel[0]) || linkType.name;
                 var tooltip = (linkType.buttonTooltip && linkType.buttonTooltip[0]) || ('Add ' + linkType.name);
-                var image = linkType.name;
+                var image = (_.isArray(linkType.buttonImage) ? linkType.name : linkType.buttonImage) || linkType.name;
 
                 new ui.components.AddButtonDropdownView({
                     model: new ui.components.AddButtonModel({
@@ -181,7 +182,7 @@ ui.components.createAddButtons = function() {
                 var label = linkType.buttonLabel || linkType.name;
                 var tooltip = linkType.buttonTooltip || ('Add ' + linkType.name);
                 var statusText = linkType.buttonStatusText || ('Adding <b>' + linkType.name + '</b>');
-                var image = linkType.name;
+                var image = linkType.buttonImage || linkType.name;
 
                 new ui.components.AddButtonView({
                     model: new ui.components.AddButtonModel({

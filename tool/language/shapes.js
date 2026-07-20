@@ -142,6 +142,22 @@ joint.shapes.istar.Agent = joint.dia.Element.extend({
     }, joint.dia.Element.prototype.defaults)
 });
 
+joint.shapes.istar.Position = joint.shapes.istar.Actor.extend({
+    defaults: joint.util.deepSupplement({
+        attrs: {
+            text: {
+                text: 'Position'
+            },
+            path: {
+                d: 'm -11 -5 62 0 m -11 50 q 30 15 62 0',
+                fill: 'none',
+                stroke: 'black',
+                'stroke-width': 1.5
+            }
+        }
+    }, joint.shapes.istar.Actor.prototype.defaults)
+});
+
 
 
 joint.shapes.istar.Goal = joint.shapes.basic.Rect.extend({
@@ -239,6 +255,40 @@ joint.shapes.istar.Quality = joint.shapes.basic.Path.extend({
                 text: 'Quality',
                 'y-alignment': 'middle'
             },
+        }
+    }, joint.shapes.basic.Path.prototype.defaults)
+});
+
+joint.shapes.istar.Softgoal = joint.shapes.istar.Quality.extend({
+    defaults: joint.util.deepSupplement({
+        type: 'Softgoal',
+        attrs: {
+            text: {
+                text: 'Softgoal'
+            }
+        }
+    }, joint.shapes.istar.Quality.prototype.defaults)
+});
+
+joint.shapes.istar.Belief = joint.shapes.basic.Path.extend({
+    markup: '<g class="scalable"><path class="element"/></g><text class="content"/>',
+    defaults: joint.util.deepSupplement({
+        type: 'Belief',
+        size: {width: 90, height: 35},
+        attrs: {
+            path: {
+                d: 'M 8 0 L 122 0 L 130 18 L 122 36 L 8 36 L 0 18 Z',
+                fill: 'rgb(205,254,205)',
+                resetOffset: true,
+                stroke: 'black',
+                'stroke-width': 2,
+                'vector-effect': 'non-scaling-stroke'
+            },
+            text: {
+                'font-size': 12,
+                'font-weight': 'bold',
+                text: 'Belief'
+            }
         }
     }, joint.shapes.basic.Path.prototype.defaults)
 });
@@ -380,6 +430,13 @@ joint.shapes.istar.IsALink = joint.dia.Link.define('IsALink',
         ]
     }
 );
+
+joint.shapes.istar.IsPartOfLink = joint.shapes.istar.ParticipatesInLink;
+joint.shapes.istar.IsaLink = joint.shapes.istar.IsALink;
+joint.shapes.istar.PlaysLink = joint.shapes.istar.ParticipatesInLink;
+joint.shapes.istar.CoversLink = joint.shapes.istar.ParticipatesInLink;
+joint.shapes.istar.OccupiesLink = joint.shapes.istar.ParticipatesInLink;
+joint.shapes.istar.InsLink = joint.shapes.istar.IsALink;
 
 joint.shapes.istar.DependencyLink = joint.dia.Link.define('DependencyLink',
 {
@@ -554,6 +611,9 @@ joint.shapes.istar.NeededByLink = joint.dia.Link.define('NeededByLink',
         ]
     }
 );
+
+joint.shapes.istar.MeansEndLink = joint.shapes.istar.OrRefinementLink;
+joint.shapes.istar.DecompositionLink = joint.shapes.istar.AndRefinementLink;
 
 joint.shapes.istar.ContributionLink = joint.dia.Link.define('ContributionLink',
     {

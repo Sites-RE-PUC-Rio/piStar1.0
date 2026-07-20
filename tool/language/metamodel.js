@@ -35,7 +35,7 @@ istar.metamodel = {
      * version: '0.1'
      @type {string}
      */
-    "version": "0.2",
+    "version": "1.0",
 
     /** An object containing the definition of the shapes that are used in this metamodel
      *  You probably don't want to change this */
@@ -49,7 +49,8 @@ istar.metamodel = {
     "containers": {
         "Actor": { },
         "Agent": { },
-        "Role": { }
+        "Role": { },
+        "Position": { }
     },
 
     //Add here the elements of your language that do not behave like actors, i.e., they are not containers;
@@ -64,7 +65,7 @@ istar.metamodel = {
             "canBeDependum": true,
             "canBeOnPaper": false
         },
-        "Quality": {
+        "Softgoal": {
             "canBeInnerElement": true,
             "canBeDependum": true,
             "canBeOnPaper": false
@@ -78,6 +79,11 @@ istar.metamodel = {
             "canBeInnerElement": true,
             "canBeDependum": true,
             "canBeOnPaper": false
+        },
+        "Belief": {
+            "canBeInnerElement": true,
+            "canBeDependum": false,
+            "canBeOnPaper": false
         }
     },
 
@@ -86,11 +92,23 @@ istar.metamodel = {
     //Constraints for the validity of a Link type can be defined in the constraints file
     /** @type {Object} */
     "containerLinks": {
-        "IsALink": {
-            "label": "is-a"
+        "IsPartOfLink": {
+            "label": "is-part-of"
         },
-        "ParticipatesInLink": {
-            "label": "participates-in"
+        "IsaLink": {
+            "label": "ISA"
+        },
+        "PlaysLink": {
+            "label": "plays"
+        },
+        "CoversLink": {
+            "label": "covers"
+        },
+        "OccupiesLink": {
+            "label": "occupies"
+        },
+        "InsLink": {
+            "label": "INS"
         }
     },
 
@@ -106,17 +124,11 @@ istar.metamodel = {
     //Constraints for the validity of a Link type can be defined in the constraints file
     /** @type {Object} */
     "nodeLinks": {
-        "AndRefinementLink": { },
-        "OrRefinementLink": { },
-        "NeededByLink": {
-            "tryReversedWhenAdding": true
-        },
-        "QualificationLink": {
-            "tryReversedWhenAdding": true
-        },
+        "MeansEndLink": { },
+        "DecompositionLink": { },
         "ContributionLink": {
             "changeableLabel": true,
-            "possibleLabels": ["make", "help", "hurt", "break"]
+            "possibleLabels": ["make", "some+", "help", "unknown", "hurt", "some-", "break", "or", "and"]
         }
     }
 };

@@ -3,7 +3,7 @@
  This is an open-source goal modelling tool. Its key distinguishing characteristics are:
   - it runs entirely on the browser, thus no installation needed
   - high visual fidelity (we want your diagrams to be pretty, even when printed)
-  - supports the [iStar 2.0 standard](https://sites.google.com/site/istarlanguage/)
+  - supports the iStar 1.0 notation from the i* Quick Guide
 
 Currently, this tool is deployed at http://www.cin.ufpe.br/~jhcp/pistar/
 
@@ -53,4 +53,4 @@ Conference, pp. 498-499.
 ## Thanks!
  - Thank you very much, developers around the world whom created the awesome libraries we use. This project 
  - would be much much harder without them. Especially [JointJS](https://www.jointjs.com/) :heart:
- - Thank you, iStar 2.0 language commitee. For the language itself, and for your early support.
+ - Thank you, iStar language community. For the language itself, and for your early support.

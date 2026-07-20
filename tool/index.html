@@ -16,7 +16,7 @@ https://github.com/jhcp/pistar
     <!-- The 3 meta tags above *must* come first in the head; any other head content must come *after* these tags -->
     <title>piStar tool</title>
     <meta name="description"
-          content="piStar is an online Goal Modeling tool, compliant with iStar 2.0. Useful for creating diagrams
+          content="piStar is an online Goal Modeling tool, adapted for iStar 1.0. Useful for creating diagrams
         for requirements documents.">
     <meta name="author" content="João Pimentel">
     <link rel="icon" href="app/ui/images/favicon.ico">
@@ -217,8 +217,8 @@ https://github.com/jhcp/pistar
 
                     <a id="menu-button-examples" class="btn btn-default" data-toggle="modal" data-target="#modal-examples">Examples</a>
                     <a id="menu-button-quickhelp" class="btn btn-default" data-toggle="modal" data-target="#modal-instructions">Quick Guide</a>
-                    <a id="menu-button-language-guide" class="btn btn-default" href="https://sites.google.com/site/istarlanguage/" target="_blank">
-                        iStar 2.0 Language Guide <span class="glyphicon glyphicon-new-window" aria-hidden="true"></span>
+                    <a id="menu-button-language-guide" class="btn btn-default" href="https://istarwiki.org/tiki-index.php?page=iStarQuickGuide" target="_blank">
+                        iStar 1.0 Quick Guide <span class="glyphicon glyphicon-new-window" aria-hidden="true"></span>
                     </a>
                     <a id="menu-button-research" class="btn btn-default" href="https://github.com/jhcp/piStar/blob/master/RESEARCH.md#research" target="_blank">
                         Research <span class="glyphicon glyphicon-new-window" aria-hidden="true"></span>
@@ -327,7 +327,7 @@ https://github.com/jhcp/pistar
 <script type="text/template" id="add-button-template">
     <button type="button" class="btn btn-default add-button" id="add-<%- label %>" title="<%- tooltip %>">
         <img
-                src="language/images/<%- name %>.svg" height="25" alt="" onError="this.onerror=null;this.src='language/images/<%- defaultButtonImage %>';"/>
+                src="language/images/<%- (typeof buttonImage !== 'undefined' && buttonImage) ? buttonImage : name %>.svg" height="25" alt="" onError="this.onerror=null;this.src='language/images/<%- defaultButtonImage %>';"/>
         <br><%- label %>
     </button>
 </script>
@@ -337,7 +337,7 @@ https://github.com/jhcp/pistar
         <button class="btn add-button btn-default dropdown-toggle" type="button" id="menu-dropdown-<%- name %>"
                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="true"
                 title="<%- tooltip %>">
-            <img src="language/images/<%- name %>.svg" height="25" alt="" onError="this.onerror=null;this.src='language/images/<%- defaultButtonImage %>';"/><br>
+            <img src="language/images/<%- (typeof buttonImage !== 'undefined' && buttonImage) ? buttonImage : name %>.svg" height="25" alt="" onError="this.onerror=null;this.src='language/images/<%- defaultButtonImage %>';"/><br>
             <%- label %>...
             <span class="caret"></span>
         </button>
@@ -455,18 +455,11 @@ https://github.com/jhcp/pistar
                     <h4 class="modal-title" id="label-examples-modal">Load Examples</h4>
                 </div>
                 <div class="modal-body">
-                    <em>Loading may take a while, please wait a few seconds after clicking on an example below.</em><br><br>
+                    <em>The old bundled examples target iStar 2.0 and are disabled in this iStar 1.0 build.</em><br><br>
                     <div class="alert alert-danger" role="alert">WARNING! If you click on an example below,
                         your current model will be erased. This action is irreversible.</div>
                     <ul>
-                        <li>
-                            <a class="modal-button-load-example" href="#" data-model="everyElementAndLink">
-                                Example with every iStar 2.0 element and link, along with its definitions
-                            </a>
-                        </li>
-                        <li><a class="modal-button-load-example" href="#" data-model="travelReimbursement">University Travel Reimbursement (iStar 2.0 guide example)</a></li>
-                        <li><a class="modal-button-load-example" href="#" data-model="smartHome">Contextual Smart Home (105 elements)</a></li>
-                        <li><a class="modal-button-load-example" href="#" data-model="buyerDrivenECommerce">Buyer Driven e-Commerce</a></li>
+                        <li><a class="modal-button-load-example" href="#" data-model="pistarWelcomeIstar10">piStar i* 1.0 example</a></li>
                     </ul>
                 </div>
                 <div class="modal-footer">
