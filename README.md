@@ -41,6 +41,25 @@ Then open:
 http://localhost:8000/tool/
 ```
 
+## Publishing With GitHub Pages
+
+This repository is ready to be published as a static GitHub Pages site.
+
+The root `index.html` redirects to the actual application in `tool/`, so GitHub Pages can publish from the repository root.
+
+To enable it on GitHub:
+
+1. Push this repository to GitHub.
+2. Open the repository on GitHub.
+3. Go to `Settings`.
+4. Open `Pages`.
+5. Under `Build and deployment`, choose `Deploy from a branch`.
+6. Select the branch you want to publish, usually `main`.
+7. Select the folder `/ (root)`.
+8. Click `Save`.
+
+After GitHub finishes publishing, the site will be available at the GitHub Pages URL shown in the `Pages` settings.
+
 ## Example Model
 
 This repository includes a loadable example model based on the package-organizer diagram:
