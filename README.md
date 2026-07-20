@@ -27,18 +27,11 @@ Open this file:
 tool/index.html
 ```
 
-On this machine, the full path is:
-
-```text
-/Users/nitanilla/Documents/GitHub/piStar1.0/tool/index.html
-```
-
 If the browser blocks local file loading in your environment, run a small local web server from the project folder and open the shown local URL.
 
 Example:
 
 ```bash
-cd /Users/nitanilla/Documents/GitHub/piStar1.0
 python3 -m http.server 8000
 ```
 
@@ -82,7 +75,6 @@ The iStar 1.0 adaptation is mainly implemented in:
 From the project folder:
 
 ```bash
-cd /Users/nitanilla/Documents/GitHub/piStar1.0
 git add .
 git commit -m "Adapt piStar to iStar 1.0"
 git push
