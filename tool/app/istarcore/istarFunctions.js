@@ -65,6 +65,18 @@ var istar = function () {
         return node;
     }
 
+    function _symbolEndpoint(element, selector) {
+        var endpoint = {id: element.id};
+        var connectionPoint = element.get('symbolConnectionPoint');
+        if (selector || connectionPoint) {
+            endpoint.selector = selector || '.actorSymbol';
+        }
+        if (connectionPoint) {
+            endpoint.connectionPoint = connectionPoint;
+        }
+        return endpoint;
+    }
+
     function _collapse () {
         /* jshint validthis: true */
         /* this function is meant to be added to a prototype */
@@ -82,11 +94,11 @@ var istar = function () {
                         if (connectedLink.isDependencyLink() ) {
                             if (connectedLink.get('source').id === innerElement.id) {
                                 connectedLink.prop('elementSource', innerElement.id);
-                                connectedLink.set('source', {id: actor.id, selector: '.element'});
+                                connectedLink.set('source', _symbolEndpoint(actor, '.element'));
                             }
                             else if (connectedLink.get('target').id === innerElement.id) {
                                 connectedLink.prop('elementTarget', innerElement.id);
-                                connectedLink.set('target', {id: actor.id, selector: '.element'});
+                                connectedLink.set('target', _symbolEndpoint(actor, '.element'));
                             }
                         }
                     });
@@ -511,8 +523,8 @@ var istar = function () {
         addLinkBetweenActors: function (linkType, source, target) {
             var hasShape = istar.metamodel.shapesObject[linkType.name];
             var link = new linkType.shapeObject({
-                'source': {id: source.id},
-                'target': {id: target.id}
+                'source': _symbolEndpoint(source),
+                'target': _symbolEndpoint(target)
             });
             link.prop('type', linkType.name);
 
@@ -536,12 +548,12 @@ var istar = function () {
                 hasShape = false;
             }
             var link1 = new shape({
-                'source': {id: depender.id, selector: '.element'},
+                'source': _symbolEndpoint(depender, '.element'),
                 'target': {id: dependum.id}
             });
             var link2 = new shape({
                 'source': {id: dependum.id},
-                'target': {id: dependee.id, selector: '.element'}
+                'target': _symbolEndpoint(dependee, '.element')
             });
             istar.graph.addCell(link1);
             istar.graph.addCell(link2);

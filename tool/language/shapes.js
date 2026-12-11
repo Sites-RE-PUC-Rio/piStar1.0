@@ -143,16 +143,16 @@ joint.shapes.istar.Agent = joint.dia.Element.extend({
 });
 
 joint.shapes.istar.Position = joint.shapes.istar.Actor.extend({
+    markup: '<g><rect class="boundary"/><path class="element actorSymbol"/><text class="content"/></g>',
     defaults: joint.util.deepSupplement({
+        symbolConnectionPoint: {name: 'boundary'},
         attrs: {
-            text: {
-                text: 'Position'
+            '.element': {
+                d: 'M 20 20 A 20 20 0 0 1 60 20 A 20 20 0 0 1 60 60 A 20 20 0 0 1 20 60 A 20 20 0 0 1 20 20 Z'
             },
-            path: {
-                d: 'm -11 -5 62 0 m -11 50 q 30 15 62 0',
-                fill: 'none',
-                stroke: 'black',
-                'stroke-width': 1.5
+            text: {
+                ref: '.actorSymbol',
+                text: 'Position'
             }
         }
     }, joint.shapes.istar.Actor.prototype.defaults)

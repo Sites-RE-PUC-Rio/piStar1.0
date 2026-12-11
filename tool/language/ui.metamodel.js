@@ -12,9 +12,6 @@ ui.setupMetamodelUI = function () {
     if (istar.metamodel.nodes.Goal) {
         istar.metamodel.nodes.Goal.buttonStatusText = 'Adding <b>Goal</b>: click on an actor/role/agent/position to add a Goal';
     }
-    if (istar.metamodel.containers.Position) {
-        istar.metamodel.containers.Position.buttonImage = 'Actor';
-    }
     if (istar.metamodel.nodes.Softgoal) {
         istar.metamodel.nodes.Softgoal.buttonImage = 'Quality';
         istar.metamodel.nodes.Softgoal.dependencyButtonImage = 'QualityDependencyLink';
